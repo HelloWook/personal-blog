@@ -10,9 +10,9 @@ jest.mock('../Drawer/DrawButton', () => {
   };
 });
 
-jest.mock('../ThemeToggle/ThemeContainer', () => {
-  return function MockThemeContainer() {
-    return <div data-testid='theme-container'>ThemeContainer</div>;
+jest.mock('../ThemeToggle/ThemeToggle', () => {
+  return function MockThemeToggle() {
+    return <div data-testid='theme-toggle'>ThemeToggle</div>;
   };
 });
 
@@ -49,7 +49,7 @@ describe('Header', () => {
     );
     expect(screen.getByText('HelloWook.life')).toBeInTheDocument();
     expect(screen.getByTestId('draw-button')).toBeInTheDocument();
-    expect(screen.getByTestId('theme-container')).toBeInTheDocument();
+    expect(screen.getByTestId('theme-toggle')).toBeInTheDocument();
   });
 
   it('내비게이션 링크들이 올바르게 렌더링된다', async () => {

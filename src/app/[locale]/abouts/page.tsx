@@ -3,12 +3,9 @@ import TimeLine from '@/components/TimeLine/TimeLine';
 import React from 'react';
 import { Activities } from '@/datas/activity';
 import SubTitle from '@/components/SubTitle/SubTitle';
-import { getTranslations } from 'next-intl/server';
-import { getStaticLocaleParams } from '@/utils/staticParams';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
-
-export const generateStaticParams = getStaticLocaleParams;
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -30,7 +27,9 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   };
 }
 
-const About = async () => {
+const About = async ({ params }: LocalePageProps) => {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations('AboutsPage');
   return (
     <div className='w-full'>

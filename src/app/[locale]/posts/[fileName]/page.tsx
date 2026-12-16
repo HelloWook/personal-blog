@@ -1,32 +1,26 @@
 import { getAllPostFileNames } from '@/utils/file';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import parseMdx from '@/utils/parseMDX';
 import PostDetail from '@/components/Post/PostDetail/PostDetail';
 import TOC from '@/components/TOC/TOC';
 import { extractHeadings } from '@/utils/extractHeadings';
-import { routing } from '@/i18n/routing';
-import { cacheLife } from 'next/cache';
+import { setRequestLocale } from 'next-intl/server';
 import { SITE_URL, OG_LOCALE, buildAlternates } from '@/utils/seo';
 
 interface PostDetailPageProps {
   params: Promise<{ locale: string; fileName: string }>;
 }
 
-export async function generateStaticParams() {
-  const fileNames = await getAllPostFileNames();
-  return routing.locales.flatMap((locale) => fileNames.map((fileName) => ({ locale, fileName })));
-}
+// 빌드 때 만든 글만 존재한다. 없는 글 주소는 렌더링 없이 404가 된다.
+export const dynamicParams = false;
 
-// 없는 글 주소가 500(MDX 파일 없음 에러)으로 터지지 않고 404가 되도록 먼저 거른다
-const assertPostExists = (fileName: string) => {
-  if (!getAllPostFileNames().includes(fileName)) notFound();
-};
+// locale 은 [locale]/layout 의 generateStaticParams 가 채운다.
+export function generateStaticParams() {
+  return getAllPostFileNames().map((fileName) => ({ fileName }));
+}
 
 export async function generateMetadata({ params }: PostDetailPageProps): Promise<Metadata> {
   const { fileName, locale } = await params;
-  assertPostExists(fileName);
-
   const { data } = parseMdx(fileName, locale);
 
   return {
@@ -60,9 +54,9 @@ export async function generateMetadata({ params }: PostDetailPageProps): Promise
   };
 }
 
-async function CachedPostContent({ fileName, locale }: { fileName: string; locale: string }) {
-  'use cache';
-  cacheLife('max');
+export default async function PostDetailPage({ params }: PostDetailPageProps) {
+  const { fileName, locale } = await params;
+  setRequestLocale(locale);
 
   const { mdxContent, data } = parseMdx(fileName, locale);
   const headings = extractHeadings(mdxContent);
@@ -101,11 +95,4 @@ async function CachedPostContent({ fileName, locale }: { fileName: string; local
       <PostDetail mdxContent={mdxContent} />
     </>
   );
-}
-
-export default async function PostDetailPage({ params }: PostDetailPageProps) {
-  const { fileName, locale } = await params;
-  assertPostExists(fileName);
-
-  return <CachedPostContent fileName={fileName} locale={locale} />;
 }

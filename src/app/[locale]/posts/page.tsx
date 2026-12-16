@@ -1,11 +1,8 @@
 import PostSeries from '@/components/Post/PostSeries/PostSeries';
 import { getPostsWithBlurData, getAllSeries } from '@/utils/file';
-import {getTranslations, getLocale} from 'next-intl/server';
-import {getStaticLocaleParams} from '@/utils/staticParams';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
-
-export const generateStaticParams = getStaticLocaleParams;
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -28,8 +25,9 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   };
 }
 
-const PostPage = async () => {
-  const locale = await getLocale();
+const PostPage = async ({ params }: LocalePageProps) => {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const postList = await getPostsWithBlurData(undefined, locale);
   const seriesList = getAllSeries(undefined, locale);
   const t = await getTranslations('PostPage');
