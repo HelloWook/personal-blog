@@ -9,6 +9,8 @@ import Pre from '@/components/Pre/Pre';
 import Image from 'next/image';
 import { getBlurLocalImg } from '@/utils/blurImg';
 import Comments from '@/components/Comments/Comments';
+import EneDiagram from '@/components/EneDiagram/EneDiagram';
+import remarkEne from '@/utils/remarkEne';
 
 interface PostDetailProps {
   mdxContent: string;
@@ -30,10 +32,12 @@ const PostDetail = ({ mdxContent }: PostDetailProps) => {
           source={mdxContent}
           options={{
             mdxOptions: {
+              remarkPlugins: [remarkEne],
               rehypePlugins: [rehypeUnwrapImages, [rehypePrettyCode, prettyCodeOptions]],
             },
           }}
           components={{
+            EneDiagram,
             p: (props) => <p {...props} className='my-4 leading-8' />,
             h2: (props) => {
               const text = String(props.children);
