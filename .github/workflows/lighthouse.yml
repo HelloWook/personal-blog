@@ -39,6 +39,12 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
 
+      # @lhci/cli 0.17은 Node 22.19 이상에서만 돈다 (.nvmrc의 20.18에서는 chrome-launcher를 못 불러온다)
+      - name: Setup Node.js for Lighthouse CI
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Run Lighthouse CI
         run: pnpm dlx @lhci/cli@0.17.0 autorun
         env:
