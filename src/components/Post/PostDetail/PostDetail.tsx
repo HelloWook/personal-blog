@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ViewTransition } from 'react';
 
 import { MDXRemote } from 'next-mdx-remote/rsc';
 
@@ -21,10 +21,11 @@ const prettyCodeOptions: Options = {
   },
   transformers: [],
 };
+// 화면 전환 애니메이션은 글 상세에 들어오고 나갈 때만 쓴다 (enter/exit 외의 변화는 'none').
 const PostDetail = ({ mdxContent }: PostDetailProps) => {
   return (
-    <>
-      <article className='animate-fade-in-up'>
+    <ViewTransition enter='post-enter' exit='post-exit' default='none'>
+      <article>
         <MDXRemote
           source={mdxContent}
           options={{
@@ -68,7 +69,7 @@ const PostDetail = ({ mdxContent }: PostDetailProps) => {
         />
       </article>
       <Comments />
-    </>
+    </ViewTransition>
   );
 };
 
