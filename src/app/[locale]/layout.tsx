@@ -7,11 +7,15 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL, OG_LOCALE, OG_IMAGE, buildAlternates } from '@/utils/seo';
-import { Suspense } from 'react';
+import { getStaticLocaleParams } from '@/utils/staticParams';
+import { themeInitScript } from '@/utils/theme';
 import NavigationProgress from '@/components/NavigationProgress/NavigationProgress';
 import ScrollToTop from '@/components/ScrollToTop/ScrollToTop';
+
+export const generateStaticParams = getStaticLocaleParams;
+export const dynamicParams = false;
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -93,6 +97,7 @@ export default async function RootLayouta({ children, params }: Readonly<LocaleL
   const { locale } = await params;
   // 없는 경로(`/foo`)가 [locale]로 들어와 200 빈 페이지가 되지 않도록 404로 막는다
   if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
 
   return (
     <html lang={locale} className={suite.className} suppressHydrationWarning>
@@ -105,24 +110,7 @@ export default async function RootLayouta({ children, params }: Readonly<LocaleL
 
               gtag('config', 'G-C8K55X4T6Z');`}
         </script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-             function getCookie(name) {
-              const match = document.cookie.match(
-                new RegExp('(?:^|; )' + name + '=([^;]*)')
-              );
-              return match ? decodeURIComponent(match[1]) : null;
-            }
-            (function(){
-                  const t = getCookie('theme') ;
-                    var theme = t === 'synthwave' ? 'synthwave' : 'pastel';
-                    var el = document.documentElement;
-                    el.setAttribute('data-theme', theme);
-            })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type='application/ld+json'
           dangerouslySetInnerHTML={{
@@ -141,16 +129,14 @@ export default async function RootLayouta({ children, params }: Readonly<LocaleL
       <body>
         <NavigationProgress />
         <ScrollToTop />
-        <Suspense>
-          <NextIntlClientProvider>
-            <Drawer />
-            <div className='max-w-[900px] w-[90%] min-h-screen m-auto'>
-              <Header />
-              {children}
-            </div>
-            <Footer />
-          </NextIntlClientProvider>
-        </Suspense>
+        <NextIntlClientProvider>
+          <Drawer />
+          <div className='max-w-[900px] w-[90%] min-h-screen m-auto'>
+            <Header />
+            {children}
+          </div>
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

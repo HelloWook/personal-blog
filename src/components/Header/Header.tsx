@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from '@/i18n/navigation';
 import DrawButton from '../Drawer/DrawButton';
-import ThemeContainer from '../ThemeToggle/ThemeContainer';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import LanguageSelector from '../LanguageSelector/LanguageSelector';
 import {getTranslations} from 'next-intl/server';
 
@@ -23,7 +23,7 @@ const Header = async () => {
           {t('projects')}
         </Link>
         <div>
-        <ThemeContainer />
+        <ThemeToggle />
         <LanguageSelector />
         </div>
       </div>

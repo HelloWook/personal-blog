@@ -1,33 +1,24 @@
 'use client';
-import { throttlingAsync } from '@/utils/throttling';
-import { Theme } from '@/utils/tokenManger';
+import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { DEFAULT_THEME, applyTheme, readAppliedTheme, readStoredTheme, saveTheme, subscribeTheme } from '@/utils/theme';
 
-import React, { useRef } from 'react';
-import saveTheme from '@/services/saveTheme';
+const ThemeToggle = () => {
+  // 정적 HTML은 기본 테마로 그려지고, 하이드레이션 직후 실제 <html data-theme> 값으로 맞춰진다.
+  const theme = useSyncExternalStore(subscribeTheme, readAppliedTheme, () => DEFAULT_THEME);
 
-interface ThemeToggleProps {
-  defaultTheme: Theme;
-}
+  // 언어 전환은 [locale] 루트 레이아웃을 다시 마운트해 <html> 속성을 지운다. 페인트 전에 복원한다.
+  useLayoutEffect(() => {
+    applyTheme(readStoredTheme());
+  }, []);
 
-const ThemeToggle = ({ defaultTheme }: ThemeToggleProps) => {
-  const [theme, setTheme] = React.useState<Theme>(defaultTheme);
-
-  const throttleWrapper = useRef(throttlingAsync(300)).current;
-
-  const handleThemeChange = async () => {
-    const nextTheme = theme === 'synthwave' ? 'pastel' : 'synthwave';
-    document.documentElement.setAttribute('data-theme', nextTheme);
-    document.cookie = `theme=${nextTheme};path=/;max-age=31536000`;
-    setTheme(nextTheme);
-    throttleWrapper(() => saveTheme(nextTheme));
+  const handleThemeChange = () => {
+    saveTheme(theme === 'synthwave' ? 'pastel' : 'synthwave');
   };
 
   return (
     <label className=' swap swap-rotate'>
       <input
         type='checkbox'
-        className='theme-controller'
-        value={theme}
         onChange={handleThemeChange}
         id='theme-toggle-checkbox'
         checked={theme === 'pastel'}

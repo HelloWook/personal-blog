@@ -1,12 +1,9 @@
 import ProjectList from '@/components/Project/ProjectList/ProjectList';
 import SubTitle from '@/components/SubTitle/SubTitle';
 import React from 'react';
-import { getTranslations } from 'next-intl/server';
-import { getStaticLocaleParams } from '@/utils/staticParams';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
-
-export const generateStaticParams = getStaticLocaleParams;
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -28,7 +25,9 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   };
 }
 
-const Post = async () => {
+const Post = async ({ params }: LocalePageProps) => {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations('ProjectsPage');
   return (
     <>

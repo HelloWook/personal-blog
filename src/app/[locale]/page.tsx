@@ -2,12 +2,9 @@ import Introduce from '@/components/Introduce/Introduce';
 import PostCard from '@/components/Post/PostCard/PostCard';
 import { getPostsWithBlurData } from '@/utils/file';
 import SubTitle from '@/components/SubTitle/SubTitle';
-import { getTranslations, getLocale } from 'next-intl/server';
-import { getStaticLocaleParams } from '@/utils/staticParams';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
-
-export const generateStaticParams = getStaticLocaleParams;
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -29,8 +26,9 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   };
 }
 
-export default async function Home() {
-  const locale = await getLocale();
+export default async function Home({ params }: LocalePageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations('HomePage');
   const posts = await getPostsWithBlurData(undefined, locale);
 

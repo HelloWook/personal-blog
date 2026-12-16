@@ -1,7 +1,7 @@
 'use client';
 import { useRouter, usePathname } from '@/i18n/navigation';
 import {useParams} from 'next/navigation';
-import { useEffect, useTransition } from 'react';
+import { useTransition } from 'react';
 
 const LanguageSelector = () => {
 const pathname = usePathname();
@@ -15,21 +15,6 @@ const params = useParams();
   ];
 
   const currentLanguage = languages.find((lang) => lang.code === params.locale) || languages[0];
-
-  useEffect(() => {
-    const getCookie = (name: string) => {
-      const match = document.cookie.match(
-        new RegExp('(?:^|; )' + name + '=([^;]*)')
-      );
-      return match ? decodeURIComponent(match[1]) : null;
-    };
-
-    const theme = getCookie('theme');
-    if (theme) {
-      const currentTheme = theme === 'synthwave' ? 'synthwave' : 'pastel';
-      document.documentElement.setAttribute('data-theme', currentTheme);
-    }
-  }, [params.locale]);
 
   const handleLanguageChange = (newLocale: string) => {
     startTransition(() => {
