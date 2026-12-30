@@ -52,7 +52,7 @@ export const resume: ResumeSection[] = [
         period: '2019.03 ~ 2025.02',
       },
       { titleKey: 'resume.education.devcourse.title', period: '2024.07 ~ 2024.12' },
-      { titleKey: 'resume.education.gdsc.title' },
+      { titleKey: 'resume.education.gdsc.title', period: '2023.03 ~ 2024.06' },
     ],
   },
   {
