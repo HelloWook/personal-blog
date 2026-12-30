@@ -23,10 +23,10 @@ const prettyCodeOptions: Options = {
   },
   transformers: [],
 };
-// 화면 전환 애니메이션은 글 상세에 들어오고 나갈 때만 쓴다 (enter/exit 외의 변화는 'none').
+// 화면 전환 애니메이션은 글 상세에 들어올 때만 쓴다 (나갈 때를 포함해 나머지는 'none').
 const PostDetail = ({ mdxContent }: PostDetailProps) => {
   return (
-    <ViewTransition enter='post-enter' exit='post-exit' default='none'>
+    <ViewTransition enter='post-enter' default='none'>
       <article>
         <MDXRemote
           source={mdxContent}

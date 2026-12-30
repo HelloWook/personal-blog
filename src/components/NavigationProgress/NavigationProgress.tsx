@@ -10,7 +10,8 @@ const NavigationProgress = () => {
 
   useEffect(() => {
     setLoading(false);
-    setProgress(100);
+    // 뒤로 가기처럼 로딩을 시작한 적이 없으면 완료 표시도 하지 않는다
+    setProgress((prev) => (prev === 0 ? 0 : 100));
     const timer = setTimeout(() => setProgress(0), 300);
     return () => clearTimeout(timer);
   }, [pathname]);
@@ -49,6 +50,7 @@ const NavigationProgress = () => {
   return (
     <div className='fixed top-0 left-0 right-0 z-[9999] h-[3px]'>
       <div
+        data-testid='navigation-progress'
         className='h-full bg-primary transition-all ease-out'
         style={{
           width: `${progress}%`,

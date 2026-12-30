@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { Heading } from '@/utils/extractHeadings';
 
 interface TOCProps {
@@ -30,6 +30,14 @@ const TOC = ({ headings }: TOCProps) => {
     return () => observer.disconnect();
   }, [headings]);
 
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (e.metaKey || e.ctrlKey) return;
+
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    window.history.pushState(null, '', `#${id}`);
+  };
+
   if (headings.length === 0) return null;
 
   return (
@@ -40,6 +48,7 @@ const TOC = ({ headings }: TOCProps) => {
           <li key={heading.id} className={heading.level === 3 ? 'ml-3' : ''}>
             <a
               href={`#${heading.id}`}
+              onClick={(e) => handleClick(e, heading.id)}
               className={`block text-sm leading-relaxed transition-colors ${
                 activeId === heading.id
                   ? 'text-blue-500 font-semibold'

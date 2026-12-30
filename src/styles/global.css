@@ -12,10 +12,6 @@
   name: 'pastel';
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   @apply text-lg font-normal;
   @apply overflow-y-scroll;
@@ -97,24 +93,13 @@ body {
   }
 }
 
-/* 글 상세 전환: PostDetail 의 <ViewTransition enter='post-enter' exit='post-exit'> */
+/* 글 상세 전환: PostDetail 의 <ViewTransition enter='post-enter'> */
 ::view-transition-new(.post-enter) {
   animation: 450ms ease-in-out both post-slide-in;
 }
 
-::view-transition-old(.post-exit) {
-  animation: 450ms ease-in-out both post-slide-out;
-}
-
 @keyframes post-slide-in {
   from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-}
-
-@keyframes post-slide-out {
-  to {
     opacity: 0;
     transform: translateX(30px);
   }
