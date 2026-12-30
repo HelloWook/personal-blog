@@ -19,8 +19,7 @@
   },
   "Navigation": {
     "posts": "포스트",
-    "abouts": "소개",
-    "projects": "프로젝트"
+    "abouts": "소개"
   },
   "PostPage": {
     "loading": "로딩 중...",
@@ -30,84 +29,55 @@
     "seriesPosts": "{series} 포스트",
     "postCount": "{count}개의 포스트"
   },
-  "ProjectsPage": {
-    "title": "프로젝트 목록",
-    "description": "참여한 프로젝트 목록입니다."
-  },
   "AboutsPage": {
-    "title": "나의 지난 날들",
-    "description": "저의 발자취 입니다."
-  },
-  "ProjectCard": {
-    "inDevelopment": "개발 중",
-    "inOperation": "운영 중",
-    "operationEnded": "운영 종료",
-    "tempData": "임시 데이터"
+    "title": "소개",
+    "description": "HelloWook의 이력입니다."
   },
   "Footer": {
     "copyright": "Copyright © {year} - All right reserved by"
   },
-  "activity": {
-    "0": {
-      "title": "동의대학교 컴퓨터 공학과 입학",
-      "description": ""
+  "resume": {
+    "career": {
+      "title": "경력",
+      "role": "프론트엔드 개발자",
+      "delivered": "딜리버드 코리아",
+      "welcome": "웰컴 모빌리티"
     },
-    "1": {
-      "title": "입대",
-      "description": "작전병으로 복무하며 한글 및 엑셀을 활용한 행정 업무 수행"
+    "openSource": {
+      "title": "오픈소스",
+      "orca": {
+        "title": "Orca",
+        "description": "터미널 전각 문장부호 정렬 수정"
+      },
+      "svelte": {
+        "title": "Svelte",
+        "description": "CSS 변수에 0이 빠지는 버그 수정"
+      },
+      "react": {
+        "title": "React 공식 문서",
+        "description": "act 페이지 번역"
+      },
+      "antDesign": {
+        "title": "Ant Design 문서",
+        "description": "소개 페이지 번역"
+      }
     },
-    "2": {
-      "title": "전역",
-      "description": "병장 만기 전역"
+    "education": {
+      "title": "학력 · 교육",
+      "university": {
+        "title": "동의대학교",
+        "description": "컴퓨터공학과 학사"
+      },
+      "devcourse": {
+        "title": "프로그래머스 프론트엔드 데브코스"
+      },
+      "gdsc": {
+        "title": "GDSC DEU"
+      }
     },
-    "3": {
-      "title": "오픈 소스 컨트리뷰터 수료",
-      "description": "Ant 디자인 시스템 번역 작업 참여"
-    },
-    "4": {
-      "title": "프로그래머스 데브코스 프론트엔드(전공 과정) 수료",
-      "description": ""
-    },
-    "5": {
-      "title": "동의대학교 컴퓨터 공학과 졸업",
-      "description": ""
-    },
-    "6": {
-      "title": "코드잇 단기 심화 과정 수료",
-      "description": ""
-    },
-    "7": {
-      "title": "첫 회사 입사",
-      "description": "프론트엔드 개발자"
-    },
-    "8": {
-      "title": "첫 회사 퇴사",
-      "description": ""
-    },
-    "9": {
-      "title": "두 번째 회사 입사",
-      "description": "프론트엔드 개발자"
+    "certification": {
+      "title": "자격증",
+      "list": "정보처리기사, AWS SAA, SQLD, ADsP, 리눅스마스터 2급, 한국사 1급"
     }
-  },
-  "project": {
-    "0": {
-      "description": "나의 성장 기록"
-    },
-    "1": {
-      "description": "바다에 뛰우는 익명 편지"
-    },
-    "2": {
-      "description": "감정을 기록하는 일기장"
-    },
-    "3": {
-      "description": "똑똑한 일정 관리"
-    },
-    "4": {
-      "description": "대화형 할 일 목록"
-    }
-  },
-  "role": {
-    "frontend": "프론트",
-    "fullStack": "풀스택"
   }
 }

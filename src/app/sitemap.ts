@@ -34,7 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', lastModified: latestPostDate, changeFrequency: 'daily', priority: 1 },
     { path: '/posts', lastModified: latestPostDate, changeFrequency: 'daily', priority: 0.8 },
     { path: '/abouts', lastModified: latestPostDate, changeFrequency: 'monthly', priority: 0.6 },
-    { path: '/projects', lastModified: latestPostDate, changeFrequency: 'monthly', priority: 0.6 },
     ...posts.map((post) => ({
       path: `/posts/${post.directory}`,
       lastModified: post.lastModified,

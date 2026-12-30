@@ -19,9 +19,6 @@ const Header = async () => {
         <Link href={'/abouts'} className='underline-animation'>
           {t('abouts')}
         </Link>
-        <Link href={'/projects'} className='underline-animation'>
-          {t('projects')}
-        </Link>
         <div>
         <ThemeToggle />
         <LanguageSelector />

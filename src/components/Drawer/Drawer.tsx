@@ -25,9 +25,6 @@ const Drawer = () => {
           <li>
             <Link href={'/abouts'}>{t('abouts')}</Link>
           </li>
-          <li>
-            <Link href={'/projects'}>{t('projects')}</Link>
-          </li>
         </ul>
       </div>
     </div>

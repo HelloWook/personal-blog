@@ -19,8 +19,7 @@
   },
   "Navigation": {
     "posts": "Posts",
-    "abouts": "Abouts",
-    "projects": "Projects"
+    "abouts": "Abouts"
   },
   "PostPage": {
     "loading": "Loading...",
@@ -30,84 +29,55 @@
     "seriesPosts": "{series} Posts",
     "postCount": "{count} Posts"
   },
-  "ProjectsPage": {
-    "title": "Project List",
-    "description": "List of projects I have participated in."
-  },
   "AboutsPage": {
-    "title": "My Past Days",
-    "description": "This is my footprint."
-  },
-  "ProjectCard": {
-    "inDevelopment": "In Development",
-    "inOperation": "In Operation",
-    "operationEnded": "Operation Ended",
-    "tempData": "Temporary Data"
+    "title": "About",
+    "description": "Resume of HelloWook."
   },
   "Footer": {
     "copyright": "Copyright © {year} - All right reserved by"
   },
-  "activity": {
-    "0": {
-      "title": "Enrolled in Computer Engineering at Dong-Eui University",
-      "description": ""
+  "resume": {
+    "career": {
+      "title": "Career",
+      "role": "Frontend Developer",
+      "delivered": "Delivered Korea",
+      "welcome": "Welcome Mobility"
     },
-    "1": {
-      "title": "Enlisted in Military Service",
-      "description": "Served as an operations soldier, performing administrative tasks using Hangul and Excel"
+    "openSource": {
+      "title": "Open source",
+      "orca": {
+        "title": "Orca",
+        "description": "Fixed fullwidth punctuation alignment in the terminal"
+      },
+      "svelte": {
+        "title": "Svelte",
+        "description": "Fixed CSS variables dropping 0"
+      },
+      "react": {
+        "title": "React docs",
+        "description": "Translated the act page into Korean"
+      },
+      "antDesign": {
+        "title": "Ant Design docs",
+        "description": "Translated the introduction into Korean"
+      }
     },
-    "2": {
-      "title": "Discharged from Military Service",
-      "description": "Completed service as Sergeant (E-5)"
+    "education": {
+      "title": "Education",
+      "university": {
+        "title": "Dong-Eui University",
+        "description": "B.S. in Computer Engineering"
+      },
+      "devcourse": {
+        "title": "Programmers Frontend DevCourse"
+      },
+      "gdsc": {
+        "title": "GDSC DEU"
+      }
     },
-    "3": {
-      "title": "Completed Open Source Contributor Program",
-      "description": "Participated in Ant Design System translation work"
-    },
-    "4": {
-      "title": "Completed Programmers DevCourse Frontend (Major Track)",
-      "description": ""
-    },
-    "5": {
-      "title": "Graduated from Computer Engineering at Dong-Eui University",
-      "description": ""
-    },
-    "6": {
-      "title": "Completed Codeit Short-term Intensive Course",
-      "description": ""
-    },
-    "7": {
-      "title": "First Company Employment",
-      "description": "Frontend Developer"
-    },
-    "8": {
-      "title": "First Company Resignation",
-      "description": ""
-    },
-    "9": {
-      "title": "Second Company Employment",
-      "description": "Frontend Developer"
+    "certification": {
+      "title": "Certificates",
+      "list": "Engineer Information Processing, AWS SAA, SQLD, ADsP, Linux Master Level 2, Korean History Level 1"
     }
-  },
-  "project": {
-    "0": {
-      "description": "My Growth Journey"
-    },
-    "1": {
-      "description": "Anonymous Letters to the Sea"
-    },
-    "2": {
-      "description": "Emotion Recording Diary"
-    },
-    "3": {
-      "description": "Smart Schedule Management"
-    },
-    "4": {
-      "description": "Conversational Todo List"
-    }
-  },
-  "role": {
-    "frontend": "Frontend",
-    "fullStack": "Full Stack"
   }
 }

@@ -7,8 +7,7 @@
         "http://localhost:3000/ko",
         "http://localhost:3000/ko/posts",
         "http://localhost:3000/ko/posts/goodbye-useEffect",
-        "http://localhost:3000/ko/abouts",
-        "http://localhost:3000/ko/projects"
+        "http://localhost:3000/ko/abouts"
       ],
       "numberOfRuns": 3,
       "settings": {

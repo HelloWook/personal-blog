@@ -1,8 +1,7 @@
 import Introduce from '@/components/Introduce/Introduce';
-import TimeLine from '@/components/TimeLine/TimeLine';
+import Resume from '@/components/Resume/Resume';
 import React from 'react';
-import { Activities } from '@/datas/activity';
-import SubTitle from '@/components/SubTitle/SubTitle';
+import { resume } from '@/datas/resume';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
@@ -30,12 +29,10 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
 const About = async ({ params }: LocalePageProps) => {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('AboutsPage');
   return (
     <div className='w-full'>
       <Introduce />
-      <SubTitle title={t('title')} description={t('description')} />
-      <TimeLine activities={Activities} />
+      <Resume sections={resume} />
     </div>
   );
 };

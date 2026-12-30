@@ -28,7 +28,6 @@ jest.mock('next-intl/server', () => ({
       const keys: Record<string, string> = {
         'posts': '포스트',
         'abouts': '소개',
-        'projects': '프로젝트',
       };
       return keys[key] || key;
     };
@@ -68,11 +67,6 @@ describe('Header', () => {
     const aboutsLink = screen.getByText('소개');
     expect(aboutsLink).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '소개' })).toHaveAttribute('href', '/ko/abouts');
-
-    // Projects 링크 확인
-    const projectsLink = screen.getByText('프로젝트');
-    expect(projectsLink).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '프로젝트' })).toHaveAttribute('href', '/ko/projects');
   });
 
   it('메인 로고가 홈으로 연결된다', async () => {
