@@ -1,23 +1,36 @@
 import React from 'react';
 import Image from 'next/image';
+import { useFormatter } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Post } from '@/types/post';
+import { PostWithBlur } from '@/types/post';
 
-type PostCardProps = Pick<Post, 'title' | 'excerpt' | 'thumbnail' | 'fileName'> & {
-  blurDataURL: string;
-};
+type PostCardProps = Pick<PostWithBlur, 'title' | 'excerpt' | 'date' | 'thumbnail' | 'fileName' | 'blurDataURL'>;
 
-const PostCard = ({ title, excerpt, thumbnail, fileName, blurDataURL }: PostCardProps) => {
+const PostCard = ({ title, excerpt, date, thumbnail, fileName, blurDataURL }: PostCardProps) => {
+  const format = useFormatter();
+
   return (
-    <Link href={`/posts/${fileName}`} className='theme-shadow-color card-frame'>
-      <div className='card'>
-        <figure className='relative w-full h-40 overflow-hidden rounded-t-2xl'>
-          <Image src={thumbnail} alt='임시 데이터' fill className='object-cover' placeholder='blur' blurDataURL={blurDataURL || ''} />
-        </figure>
-        <div className='p-4 card-body'>
-          <h3>{title}</h3>
-          <p className='line-clamp-2 '>{excerpt}</p>
-        </div>
+    <Link href={`/posts/${fileName}`} className='grid grid-cols-[96px_1fr] items-start gap-4 sm:grid-cols-[176px_1fr] sm:gap-6'>
+      <div className='relative mt-1 overflow-hidden rounded-sm aspect-8/5 sm:mt-0'>
+        {/* 바로 옆에 제목이 있어 스크린 리더에는 숨긴다 */}
+        <Image
+          src={thumbnail}
+          alt=''
+          fill
+          sizes='(min-width: 640px) 176px, 96px'
+          className='object-cover'
+          placeholder='blur'
+          blurDataURL={blurDataURL}
+        />
+      </div>
+      <div className='break-keep'>
+        <h3>
+          <span className='link-underline'>{title}</span>
+        </h3>
+        <p className='mt-1 text-base leading-[25px] text-base-content/75!'>{excerpt}</p>
+        <time dateTime={date} className='block mt-1 text-[15px] tabular-nums text-base-content/75'>
+          {format.dateTime(new Date(date), { dateStyle: 'long', timeZone: 'UTC' })}
+        </time>
       </div>
     </Link>
   );

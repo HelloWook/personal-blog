@@ -14,8 +14,7 @@
     "dot": "."
   },
   "HomePage": {
-    "recentPosts": "Recent Posts",
-    "description": "Share various topics related to development"
+    "recentPosts": "Recent Posts"
   },
   "Navigation": {
     "posts": "Posts",
@@ -26,8 +25,7 @@
     "all": "All",
     "posts": "Posts",
     "allPosts": "All Posts",
-    "seriesPosts": "{series} Posts",
-    "postCount": "{count} Posts"
+    "seriesPosts": "{series} Posts"
   },
   "AboutsPage": {
     "title": "About",

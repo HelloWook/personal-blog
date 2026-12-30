@@ -14,8 +14,7 @@
     "dot": "입니다."
   },
   "HomePage": {
-    "recentPosts": "최근 포스트",
-    "description": "개발과 관련된 다양한 주제들을 다룹니다"
+    "recentPosts": "최근 포스트"
   },
   "Navigation": {
     "posts": "포스트",
@@ -26,8 +25,7 @@
     "all": "전체",
     "posts": "포스트",
     "allPosts": "전체 포스트",
-    "seriesPosts": "{series} 포스트",
-    "postCount": "{count}개의 포스트"
+    "seriesPosts": "{series} 포스트"
   },
   "AboutsPage": {
     "title": "소개",

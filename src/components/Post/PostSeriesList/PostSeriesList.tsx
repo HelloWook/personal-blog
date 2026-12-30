@@ -1,35 +1,33 @@
-import {useTranslations} from 'next-intl';
+import { useTranslations } from 'next-intl';
 
-const ALL_SERIES = 'All';
+export const ALL_SERIES = 'All';
 
 interface PostSeriesListProps {
-  seriesList: string[];
+  seriesList: { name: string; count: number }[];
   selectedSeries: string;
   onSelect: (series: string) => void;
 }
 
 const PostSeriesList = ({ seriesList, selectedSeries, onSelect }: PostSeriesListProps) => {
   const t = useTranslations('PostPage');
-  const baseStyle = 'text-2xl cursor-pointer';
-  const activeStyle = 'font-bold underline';
 
   return (
-    <div className='flex items-center justify-center gap-6 mb-8'>
-      <button
-        onClick={() => onSelect(ALL_SERIES)}
-        className={`${baseStyle} ${selectedSeries === ALL_SERIES ? activeStyle : ''}`}
-      >
-        {t('all')}
-      </button>
-      {seriesList.map((series) => (
-        <button
-          key={series}
-          onClick={() => onSelect(series)}
-          className={`${baseStyle} ${selectedSeries === series ? activeStyle : ''}`}
-        >
-          {series}
-        </button>
-      ))}
+    <div className='flex flex-wrap mb-6 gap-x-5 gap-y-1'>
+      {seriesList.map(({ name, count }) => {
+        const selected = name === selectedSeries;
+        return (
+          <button
+            key={name}
+            type='button'
+            aria-pressed={selected}
+            onClick={() => onSelect(name)}
+            className={`py-1 cursor-pointer hover:text-base-content ${selected ? 'font-bold' : 'text-base-content/75'}`}
+          >
+            {name === ALL_SERIES ? t('all') : name}
+            <span className='ml-1.5 text-[15px] font-normal tabular-nums'>{count}</span>
+          </button>
+        );
+      })}
     </div>
   );
 };

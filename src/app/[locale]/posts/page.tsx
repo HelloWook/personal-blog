@@ -33,9 +33,8 @@ const PostPage = async ({ params }: LocalePageProps) => {
   const t = await getTranslations('PostPage');
 
   return (
-    <div className='w-full'>
-      <h2 className='mb-2 text-3xl text-center'>{t('allPosts')}</h2>
-      <p className='mb-6 text-xl text-center text-gray-300'>{t('postCount', { count: postList.length })}</p>
+    <div className='w-full pt-3'>
+      <h2 className='mb-2 text-2xl font-bold'>{t('allPosts')}</h2>
       <PostSeries postList={postList} seriesList={seriesList} />
     </div>
   );

@@ -1,10 +1,11 @@
 import Introduce from '@/components/Introduce/Introduce';
-import PostCard from '@/components/Post/PostCard/PostCard';
-import { getPostsWithBlurData } from '@/utils/file';
-import SubTitle from '@/components/SubTitle/SubTitle';
+import PostTitleList from '@/components/Post/PostTitleList/PostTitleList';
+import { getAllPosts } from '@/utils/file';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import { buildAlternates } from '@/utils/seo';
+
+const RECENT_POST_COUNT = 10;
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -30,24 +31,12 @@ export default async function Home({ params }: LocalePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('HomePage');
-  const posts = await getPostsWithBlurData(undefined, locale);
 
   return (
     <>
       <Introduce />
-      <SubTitle title={t('recentPosts')} description={t('description')} />
-      <div className='flex flex-col gap-6'>
-        {posts.slice(0, 4).map((post, idx) => (
-          <PostCard
-            key={idx}
-            fileName={post.fileName}
-            title={post.title}
-            excerpt={post.excerpt}
-            thumbnail={post.thumbnail}
-            blurDataURL={post.blurDataURL}
-          />
-        ))}
-      </div>
+      <h2 className='mb-5 text-2xl font-bold'>{t('recentPosts')}</h2>
+      <PostTitleList posts={getAllPosts(undefined, locale).slice(0, RECENT_POST_COUNT)} />
     </>
   );
 }

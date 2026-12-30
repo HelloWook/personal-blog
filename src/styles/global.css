@@ -61,8 +61,14 @@ body {
     @apply w-full;
   }
 
-  [data-theme='synthwave'] .theme-shadow-color {
-    @apply shadow-base-content;
+  /* 여러 줄로 꺾인 제목에 줄마다 밑줄을 긋는다. inline 요소에 써야 하고, hover 영역은 감싼 링크 전체다 */
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 300ms ease-out;
+  }
+
+  a:is(:hover, :focus-visible) .link-underline {
+    background-size: 100% 2px;
   }
 
   code[data-theme],
@@ -85,9 +91,6 @@ body {
     }
   }
 
-  .card-frame {
-    @apply w-full duration-300 shadow-sm  rounded-2xl  hover:scale-105;
-  }
   .utterances {
     @apply w-full max-w-[900px]! mx-auto;
   }
