@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import Introduce from '@/components/Introduce/Introduce';
 import PostTitleList from '@/components/Post/PostTitleList/PostTitleList';
 import { getAllPosts } from '@/utils/file';
@@ -33,10 +34,12 @@ export default async function Home({ params }: LocalePageProps) {
   const t = await getTranslations('HomePage');
 
   return (
-    <>
-      <Introduce />
-      <h2 className='mb-5 text-2xl font-bold'>{t('recentPosts')}</h2>
-      <PostTitleList posts={getAllPosts(undefined, locale).slice(0, RECENT_POST_COUNT)} />
-    </>
+    <ViewTransition exit='list-exit' default='none'>
+      <div>
+        <Introduce />
+        <h2 className='mb-5 text-2xl font-bold'>{t('recentPosts')}</h2>
+        <PostTitleList posts={getAllPosts(undefined, locale).slice(0, RECENT_POST_COUNT)} />
+      </div>
+    </ViewTransition>
   );
 }

@@ -35,14 +35,14 @@ body {
   }
 
   :not(pre) > code {
-    @apply px-1.5 py-0.5 rounded-md text-[0.9em] font-mono bg-secondary/80! text-secondary-content!;
+    @apply px-[5px] py-0.5 rounded-sm text-[0.86em] font-mono bg-base-content/9! text-base-content!;
   }
 
   figure[data-rehype-pretty-code-figure] {
-    @apply my-3 overflow-clip rounded-xl;
+    @apply my-7 overflow-clip rounded-xl;
 
     pre {
-      @apply p-5 overflow-x-auto;
+      @apply p-5 overflow-x-auto text-[15px] leading-[25px];
     }
   }
 }
@@ -92,20 +92,72 @@ body {
   }
 
   .utterances {
-    @apply w-full max-w-[900px]! mx-auto;
+    @apply w-full max-w-full!;
   }
 }
 
-/* 글 상세 전환: PostDetail 의 <ViewTransition enter='post-enter'> */
-::view-transition-new(.post-enter) {
-  animation: 450ms ease-in-out both post-slide-in;
+/* 글을 누르면 목록이 옅어지고(list-exit), 누른 사진과 제목이 그 자리에서 커진 뒤(PostMorph), 본문이 나타난다(post-enter) */
+::view-transition-old(.list-exit) {
+  animation: 180ms ease-out both transition-fade-out;
 }
 
-@keyframes post-slide-in {
+::view-transition-new(.post-enter) {
+  animation: 300ms ease-out 200ms both transition-fade-in;
+}
+
+@keyframes transition-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes transition-fade-in {
   from {
     opacity: 0;
-    transform: translateX(30px);
   }
+}
+
+::view-transition-group(.post-cover),
+::view-transition-group(.post-title) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 목록(8:5)과 상세(3:2)의 사진 비율이 달라 늘리지 않고 잘라서 채운다 */
+::view-transition-old(.post-cover),
+::view-transition-new(.post-cover) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+  mix-blend-mode: normal;
+}
+
+/* 큰 사진을 받는 동안 흐린 placeholder 가 보이지 않게, 목록 사진을 깔아 두고 늦게 덮는다 */
+::view-transition-old(.post-cover) {
+  animation: none;
+}
+
+::view-transition-new(.post-cover) {
+  animation: 200ms ease-out 200ms both transition-fade-in;
+}
+
+/* 목록과 상세의 줄바꿈이 다르면 두 제목이 겹쳐 보여서, 처음부터 상세 제목만 키운다 */
+::view-transition-old(.post-title) {
+  display: none;
+}
+
+::view-transition-new(.post-title) {
+  animation: none;
+}
+
+/* 글 상세로 들어올 때만 움직이고, 그 밖의 이동은 바로 바뀐다 */
+:root:not(:has(article))::view-transition-group(*),
+:root:not(:has(article))::view-transition-new(*) {
+  animation: none !important;
+}
+
+:root:not(:has(article))::view-transition-old(*) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import PostSeries from '@/components/Post/PostSeries/PostSeries';
 import { getPostsWithBlurData, getAllSeries } from '@/utils/file';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -33,10 +34,12 @@ const PostPage = async ({ params }: LocalePageProps) => {
   const t = await getTranslations('PostPage');
 
   return (
-    <div className='w-full pt-3'>
-      <h2 className='mb-2 text-2xl font-bold'>{t('allPosts')}</h2>
-      <PostSeries postList={postList} seriesList={seriesList} />
-    </div>
+    <ViewTransition exit='list-exit' default='none'>
+      <div className='w-full pt-3'>
+        <h2 className='mb-2 text-2xl font-bold'>{t('allPosts')}</h2>
+        <PostSeries postList={postList} seriesList={seriesList} />
+      </div>
+    </ViewTransition>
   );
 };
 

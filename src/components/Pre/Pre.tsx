@@ -22,8 +22,14 @@ export default function Pre({ children, ...props }: DetailedHTMLProps<HTMLAttrib
 
   return (
     <pre ref={preRef} {...props} className='relative '>
-      <button disabled={isCopied} onClick={handleClickCopy} className='absolute z-10 cursor-pointer right-4 size-6'>
-        {isCopied ? <Check width={28} height={28} /> : <Clipboard width={28} height={28} />}
+      {/* 코드 배경은 두 테마 모두 어두워서 아이콘 색을 밝게 고정한다 */}
+      <button
+        aria-label='copy code'
+        disabled={isCopied}
+        onClick={handleClickCopy}
+        className='absolute z-10 p-1.5 rounded-md cursor-pointer bg-inherit top-2 right-2 text-[#d8dee9]/65 hover:text-[#d8dee9]'
+      >
+        {isCopied ? <Check size={20} /> : <Clipboard size={20} />}
       </button>
       {children}
     </pre>

@@ -2,6 +2,7 @@ import React from 'react';
 import { useFormatter } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Post } from '@/types/post';
+import PostMorph from '../PostMorph/PostMorph';
 
 interface PostTitleListProps {
   /** 최신순으로 정렬된 글 목록 */
@@ -27,9 +28,11 @@ const PostTitleList = ({ posts }: PostTitleListProps) => {
               .map((post) => (
                 <li key={post.fileName}>
                   <Link href={`/posts/${post.fileName}`} className='flex items-baseline justify-between gap-5 py-1.5'>
-                    <span className='break-keep'>
-                      <span className='link-underline'>{post.title}</span>
-                    </span>
+                    <PostMorph part='title' fileName={post.fileName}>
+                      <span className='break-keep'>
+                        <span className='link-underline'>{post.title}</span>
+                      </span>
+                    </PostMorph>
                     <time dateTime={post.date} className='text-[15px] whitespace-nowrap tabular-nums text-base-content/75'>
                       {format.dateTime(new Date(post.date), { month: 'short', day: 'numeric', timeZone: 'UTC' })}
                     </time>

@@ -92,7 +92,14 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
         }}
       />
       <TOC headings={headings} />
-      <PostDetail mdxContent={mdxContent} />
+      <PostDetail
+        mdxContent={mdxContent}
+        fileName={fileName}
+        title={data.title}
+        date={data.date}
+        series={data.series}
+        thumbnail={data.thumbnail}
+      />
     </>
   );
 }
